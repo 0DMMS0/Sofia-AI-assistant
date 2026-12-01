@@ -1,0 +1,5 @@
+# v0.5 STT (CPU, 16 GB RAM friendly)
+faster-whisper==1.2.1
+av==16.1.0
+# v0.6 TTS executable; install Piper separately on Windows (see README-media.md)
+python-multipart==0.0.20

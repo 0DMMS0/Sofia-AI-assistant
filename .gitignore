@@ -1,0 +1,17 @@
+.venv/
+.env
+*.env
+*.onnx
+*.onnx.json
+voices/
+backups/
+*.wav
+*.json
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+docker/**/data/
+docker/**/cache/
+.DS_Store
