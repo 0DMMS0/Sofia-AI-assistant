@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Personal AI v0.9.8",
+  title: "Personal AI v1.0.0",
   description: "Asistente personal local con memoria persistente",
 };
 
