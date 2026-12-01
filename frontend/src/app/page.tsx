@@ -13,7 +13,7 @@ export default function Home(){
  const recorder=useRef<MediaRecorder|null>(null),chunks=useRef<Blob[]>([]),stream=useRef<MediaStream|null>(null),video=useRef<HTMLVideoElement>(null),silenceTimer=useRef<number|null>(null),audioContext=useRef<AudioContext|null>(null),audioRef=useRef<HTMLAudioElement|null>(null),audioUrl=useRef<string|null>(null),autoSession=useRef(false),chatAbort=useRef<AbortController|null>(null);
  useEffect(()=>{void Promise.all([loadConversations(),loadMemories(),checkStatus()]);return()=>{stream.current?.getTracks().forEach(t=>t.stop());stopSpeaking()}},[]);
  async function request(path:string,init?:RequestInit,timeout=8000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{return await fetch(path,{...init,cache:"no-store",signal:init?.signal??c.signal})}finally{clearTimeout(timer)}}
- async function jsonOrError(r:Response){const raw=await r.text();try{return JSON.parse(raw)}catch{throw Error(raw||"Respuesta inválida del servidor")}}
+ async function jsonOrError(r:Response){const raw=await r.text();try{const data=JSON.parse(raw);if(!r.ok){const detail=data?.detail??data?.error??data;const message=typeof detail==="string"?detail:JSON.stringify(detail);throw Error(message||"Error del servidor")}return data}catch(e){if(e instanceof Error)throw e;throw Error(raw||"Respuesta inválida del servidor")}}
  async function checkStatus(){try{setOnline((await request(`/api/status?check=${Date.now()}`)).ok)}catch{setOnline(false)}}
  async function loadConversations(){try{const r=await request("/api/conversations");if(r.ok)setConversations(await r.json())}catch{}}
  async function loadMemories(){try{const r=await request("/api/memories");if(r.ok)setMemories(await r.json())}catch{}}

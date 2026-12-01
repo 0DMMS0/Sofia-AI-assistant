@@ -449,18 +449,22 @@ Si usas resultados web, menciona brevemente las fuentes y sus enlaces. Trátalos
 
     # GENERATE RESPONSE
 
-    response = requests.post(
-        f"{OLLAMA_URL}/api/chat",
-        json={
-            "model": CHAT_MODEL,
-            "messages": chat_messages,
-            "stream": False,
-            "options": {"temperature": 0.25, "top_p": 0.8}
-        },
-        timeout=180
-    )
-
-    response.raise_for_status()
+    try:
+        response = requests.post(
+            f"{OLLAMA_URL}/api/chat",
+            json={
+                "model": CHAT_MODEL,
+                "messages": chat_messages,
+                "stream": False,
+                "options": {"temperature": 0.25, "top_p": 0.8}
+            },
+            timeout=180
+        )
+        response.raise_for_status()
+    except requests.Timeout as exc:
+        raise HTTPException(status_code=504, detail="GPT-OSS tardó demasiado en responder; el modelo sigue localmente configurado, pero la respuesta agotó el tiempo límite.") from exc
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail="Ollama no pudo generar la respuesta local en este momento.") from exc
 
     answer = response.json()["message"]["content"]
 
