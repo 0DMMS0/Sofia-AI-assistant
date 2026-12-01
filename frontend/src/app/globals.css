@@ -4,3 +4,4 @@
  .status-dot.listening{background:#e7b45b;box-shadow:0 0 0 5px #e7b45b22;animation:pulse 1s infinite}
  .status-dot.speaking{background:#70d9a5;box-shadow:0 0 0 5px #70d9a522}
  @keyframes pulse{50%{opacity:.35}}
+ .stop-speaking{margin-left:10px;border:1px solid #9b5555;background:#3a2024;color:#f2b5b5;border-radius:7px;padding:3px 9px;cursor:pointer;font-size:12px}

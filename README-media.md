@@ -1,4 +1,4 @@
-# Audio, visión, conversación automática y búsqueda local (v0.5.0–v0.9.4)
+# Audio, visión, conversación automática y búsqueda local (v0.5.0–v0.9.5)
 
 La interfaz no graba continuamente: el micrófono y la cámara solo se solicitan al pulsar sus botones y el navegador pide permiso. Las imágenes y grabaciones se envían únicamente al FastAPI local.
 

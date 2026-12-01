@@ -20,7 +20,7 @@ load_dotenv()
 
 app = FastAPI(
     title="Personal AI",
-    version="0.9.4",
+    version="0.9.5",
     description="Local Personal AI with Persistent Memory"
 )
 
