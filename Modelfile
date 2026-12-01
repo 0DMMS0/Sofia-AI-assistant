@@ -1,5 +1,5 @@
 
-FROM qwen2.5:7b
+FROM gpt-oss:20b
 
 PARAMETER temperature 0.5
 PARAMETER num_ctx 4096
